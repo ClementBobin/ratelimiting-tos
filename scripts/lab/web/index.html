@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier sur la limitation du débit</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="3" width="22" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 17l4-5 3 3 5-7" fill="none" stroke="var(--token)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Atelier sur la limitation du débit</span></div>
+  <button id="language" type="button" aria-label="Passer en anglais" title="Passer en anglais">EN</button>
+  <div class="conn" id="conn" role="status"><i></i><span>Non connecté</span></div>
+  <div class="controls">
+    <label>Rafale <input id="count" type="number" min="2" max="100" value="10"></label>
+    <label>Attente (s) <input id="timeout" type="number" min="1" max="300" value="30"></label>
+    <button id="connect">Connecter</button>
+    <button id="token">Consommer un jeton</button>
+    <button id="burst">Envoyer une rafale</button>
+    <button id="run" class="primary">Lancer l’atelier complet</button>
+    <button id="full" title="Mode présentation (F)" aria-label="Mode présentation">⛶</button>
+  </div>
+</header>
+<div class="shell">
+  <nav id="rail" aria-label="Étapes de la leçon"></nav>
+  <main>
+    <section class="stage" id="stage">
+      <article class="copy">
+        <p class="kicker" id="kicker"></p>
+        <h1 id="title"></h1>
+        <p class="sub" id="subtitle"></p>
+        <ul id="bullets"></ul>
+        <p class="tasks-h" id="tasksH" hidden>À vous de jouer</p><ol class="tasks" id="tasks"></ol>
+        <details class="notes" id="notes"><summary>Notes de présentation <kbd>N</kbd></summary><p id="notesText"></p></details>
+      </article>
+      <figure class="visual" id="visual" aria-live="polite"></figure>
+    </section>
+    <p class="bench-h">Requêtes API en direct <span>requêtes réelles vers votre API ; les simulateurs ci-dessus sont des simulations</span></p>
+    <section class="bench" id="bench" aria-label="Requêtes en direct"></section>
+  </main>
+</div>
+<footer class="foot">
+  <span id="status">Démarrez l’API, puis connectez-vous.</span>
+  <span class="keys"><kbd>←</kbd><kbd>→</kbd> étapes <kbd>Espace</kbd> envoyer <kbd>B</kbd> rafale</span>
+  <button id="prev">Précédent</button><button id="next">Suivant</button>
+</footer>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
